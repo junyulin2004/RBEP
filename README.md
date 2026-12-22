@@ -1,13 +1,10 @@
 # RBEP
 
-This repository provides two LAMMPS implementations for simulating charged systems with periodic boundary conditions. The **random batch Ewald method with prolates (RBEP)** uses a prolate spheroidal wave function (PSWF) splitting and samples reciprocal-space modes. The **random batch Ewald (RBE)** implementation serves as a comparison.
+This repository implements the **random batch Ewald method with prolates (RBEP)** in LAMMPS for charged systems with periodic boundary conditions. RBEP splits the Coulomb interaction using prolate spheroidal wave functions and samples wave vectors to evaluate the reciprocal-space force.
 
-| Method | LAMMPS command | Source | Example |
-| --- | --- | --- | --- |
-| RBEP | `kspace_style rbpswf` | [Reciprocal solver](LAMMPS/src/KSPACE/rbpswf.cpp) · [Pair style](LAMMPS/src/KSPACE/pair_lj_cut_coul_esp.cpp) | [Two charges](LAMMPS/in.rbpswf_smoke) |
-| RBE | `kspace_style rbe` | [Reciprocal solver](rbe/src/KSPACE/rbe.cpp) | [Two charges](rbe/in.rbe_smoke) |
+The LAMMPS command is `kspace_style rbpswf`. See the [reciprocal-space solver](LAMMPS/src/KSPACE/rbpswf.cpp), the [short-range pair style](LAMMPS/src/KSPACE/pair_lj_cut_coul_esp.cpp) and the [solver guide](docs/RBEP_UNIFIED.md).
 
-The two implementations use separate LAMMPS source trees. Build each in its own directory. The examples define all particles and parameters in the input file. They check the installation. Reproducing a production simulation requires the model, initial configuration and run protocol for that system.
+The [two-charge example](LAMMPS/in.rbpswf_smoke) defines all particles and parameters in the input file. It checks the installation. Reproducing a production simulation requires the model, initial configuration and run protocol for that system.
 
 ## Build and run RBEP
 
@@ -55,24 +52,8 @@ python3 -B tests/test_rbpswf_unified.py LAMMPS/build/lmp
 
 The tests check the implementation, sampling, interpolation, force and energy calculations, and reproducibility for a fixed setup. They do not establish accuracy or performance for a particular production system.
 
-## Build and run the RBE comparison
-
-The RBE vector kernel uses AVX-512 and Intel vector math functions. Use an AVX-512-capable x86-64 processor with the Intel oneAPI C/C++ compiler, Intel MPI and oneMKL. Start a fresh shell at the repository root and adjust the oneAPI path if necessary.
-
-```sh
-source /opt/intel/oneapi/setvars.sh
-cmake -S rbe/cmake -B rbe/build -G Ninja \
-  -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=mpiicx -DCMAKE_CXX_COMPILER=mpiicpx \
-  -DCMAKE_CXX_FLAGS="-march=skylake-avx512" -DBUILD_MPI=on -DLAMMPS_MACHINE=mpi \
-  -DPKG_KSPACE=on -DPKG_MOLECULE=on -DPKG_RIGID=on -DFFT=KISS -DDOWNLOAD_POTENTIALS=off
-cmake --build rbe/build --parallel 4
-OMP_NUM_THREADS=1 mpiexec -n 2 rbe/build/lmp_mpi -log none -in rbe/in.rbe_smoke
-```
-
-The example integrates two particles for two steps and prints energies at steps 0, 1 and 2.
-
 ## Source and licensing
 
-The RBEP tree derives from LAMMPS 30 Mar 2026. The RBE tree derives from LAMMPS 23 Jun 2022, Update 4. The release focuses on these two builds and their tests. It omits the full upstream example collections, potential datasets and optional tools. For the upstream project, see [LAMMPS](https://www.lammps.org/).
+This implementation is based on [LAMMPS](https://www.lammps.org/) (30 Mar 2026). The repository includes the source and build files needed for RBEP and its regression tests. It omits the full upstream example collection, potential datasets and optional tools.
 
-The source includes contributions from Jiuyang Liang to the RBPSWF sampler and ESP integration. See the [RBEP tree license](LAMMPS/LICENSE) and [RBE tree license](rbe/LICENSE) for the GNU General Public License, version 2. Bundled third-party components retain their own notices and terms.
+Jiuyang Liang contributed to the RBPSWF sampler and ESP integration. See the [LAMMPS license](LAMMPS/LICENSE) for the GNU General Public License, version 2. Bundled third-party components retain their own notices and terms.
