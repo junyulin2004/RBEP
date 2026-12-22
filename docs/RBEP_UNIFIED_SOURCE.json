@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "source_sha256": {
+    "rbpswf.cpp": "c6119cc4d099a6865e58e600761612b6c333ce9797de1c3fd9b5be496e5c4cfe",
+    "rbpswf.h": "ea65440cdd388d65e0feafa0d7bc54db8e174dd842acb669b4b228ee0206869c",
+    "rbpswf_mh.h": "1cd0a7114437e5f23957e88ba2ee41154b9992b0ae9aa17c68c95919e549ff35",
+    "rbpswf_workspace.h": "827d733f1b65f1b7b40588b9581e115908330a82518478f50ba64ecf68400ac7",
+    "pair_lj_cut_coul_esp.cpp": "b2741393d05a67116dd281989a3685717e5081d20ae4806d74517f8b09f23ac0",
+    "pair_lj_cut_coul_esp.h": "2c9751d67be7dbaa9a32412f45f7e857ad9350f64d09cfa6525f1a39fe784845",
+    "esp_compact_table.h": "1b5640d154567c54292b6e32041f6091de3bac22c90c87b51a5956570ee09e1b"
+  },
+  "defaults": {
+    "sampler": "mh",
+    "thin": 5,
+    "prefetch": "auto",
+    "opt_cache": "no",
+    "opt_soa": "no",
+    "box_update": "no",
+    "joint_sincos": false
+  },
+  "automatic": {
+    "mode_block": 8,
+    "max_block_bytes_per_rank": 67108864,
+    "table_bins": 4096,
+    "neighbor_block": 32
+  }
+}

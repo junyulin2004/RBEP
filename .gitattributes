@@ -1,0 +1,8 @@
+# Keep the core source checksums stable on Windows and Linux.
+LAMMPS/src/KSPACE/rbpswf.cpp text eol=lf
+LAMMPS/src/KSPACE/rbpswf.h text eol=lf
+LAMMPS/src/KSPACE/rbpswf_mh.h text eol=lf
+LAMMPS/src/KSPACE/rbpswf_workspace.h text eol=lf
+LAMMPS/src/KSPACE/esp_compact_table.h text eol=lf
+LAMMPS/src/KSPACE/pair_lj_cut_coul_esp.cpp text eol=lf
+LAMMPS/src/KSPACE/pair_lj_cut_coul_esp.h text eol=lf
